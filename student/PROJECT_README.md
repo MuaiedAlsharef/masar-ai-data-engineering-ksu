@@ -9,5 +9,5 @@ Repeated deliveries and late trips can inflate trip and fare totals. The project
 - Source revision: `e5d3d6977e9ae159b2df23e6d41625fd1029131f`.
 - Day 1: 144 trip receipts, 72 unique trips, 6 drivers, 216 GPS events.
 - Day 2: 150 trip receipts, 75 Silver trips, SAR 1,875.60 in fares, and dbt phase counts of 72, 72, 75, 75.
-- The AI assistant ran the course notebooks on local Linux using Python 3.12, Java 17, Spark 3.5.8 and Delta 3.3.3, and drafted the notes from the saved outputs. The continuation ZIP contains the project state and Delta logs. To resume in Colab, restore the latest handoff in the next day's starter notebook with the previous day selected.
+- The notebooks ran on local Linux with Python 3.12, Java 17, Spark 3.5.8 and Delta 3.3.3. The continuation ZIP contains the project state and Delta logs. To resume in Colab, restore the latest handoff in the next day's starter notebook with the previous day selected.
 - The dataset is the synthetic `MASAR_SMALL_V1` fixture. The scope of this deliverable ends at Day 2. The [Day 1](day01/REFLECTION.md) and [Day 2](day02/REFLECTION.md) reflections explain the trip counts after each delivery.
