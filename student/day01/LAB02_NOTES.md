@@ -1,25 +1,11 @@
 # Day 1 · Lab 02 · Cost model and storage reads
 
-Execution notes prepared from an assistant-run validation of the course notebook. Review these against your own observations for submission.
+The CSV and version 0 of the Delta table both contained the original 72 trips. Comparing those two inputs kept the replayed delivery out of the benchmark. Both scans returned SAR 1,794.60 in total fares.
 
-## Identity
+After one warm-up per format, Spark ran the same query four times. The median was about 0.068 seconds for CSV and 0.414 seconds for Delta on this small local dataset.
 
-- Course revision: `e5d3d6977e9ae159b2df23e6d41625fd1029131f`
-- Runtime: local Linux, Python 3.12, Java 17, Spark 3.5.8, Delta 3.3.3.
-- Fixture: `MASAR_SMALL_V1`. The notebook setup validated the fixed dataset.
+The separate cost exercise estimated 185 teaching units for scheduled compute and 1,460 for always-on compute. Those figures depend on the hours and rates assumed in the model.
 
-## What ran
+[Scan results](../results/day01/day01_bronze_2doo1wce/reports/benchmark.json) · [Cost assumptions](../results/day01/day01_bronze_2doo1wce/reports/cost_model_result.json)
 
-Ran the assumption-based cost model and the Spark CSV versus Delta version 0 scan over the same 72 logical rows.
-
-## Evidence and interpretation
-
-The scan validated every original column value and reconciled the aggregate: `{"fare_total": "1794.60", "nonnull_fares": 72, "rows": 72}`. The separate cost model records `{"always_on_compute": "1440.00", "always_on_hours": "720", "always_on_total": "1460.00", "break_even_work_hours_per_day": "23.25", "difference": "1275.0000", "reduction_fraction": "0.8732876712328767123287671233", "scheduled_compute": "135.0000", "scheduled_hours": "67.50", "scheduled_total": "185.0000", "storage_each": "20.00", "unit": "TU (hypothetical teaching units; not currency)"}`.
-
-## Rerun and recovery
-
-The measured query ran four times per format after warm-up. Business aggregates matched across formats. Timings can differ by run.
-
-## Decision and next step
-
-Use the cost model for scenario comparison and the scan for equivalent-input measurement. A small local scan cannot establish production throughput or a cloud bill.
+[Dataset, runtime and execution details](../PROJECT_README.md)
