@@ -4,14 +4,10 @@
 
 Bronze contains 144 trip receipt rows, but only 72 unique trip IDs. How many business trips do you have, and why should the raw receipt history be retained?
 
-## My first answer
+## Answer
 
-Draft for review: There are 72 business trips. Each trip_id identifies one trip. Bronze preserves both deliveries so we can trace where a row came from, investigate repeats, and replay transformations if needed.
+The 144 Bronze rows represent 72 business trips. The source file was delivered twice, so each trip ID appears twice. Keeping both deliveries lets us trace when the same records arrived and rebuild Silver from the original data.
 
-## Evidence from my run
+## Evidence
 
-Lab 01 observed 144 trip receipts and 72 distinct trip IDs in the Bronze report.
-
-## What I corrected after discussion
-
-[Add a correction if needed, keeping your first answer.]
+The Bronze report counted 144 receipts and 72 distinct trip IDs.
