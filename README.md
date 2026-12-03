@@ -1,4 +1,7 @@
 # Masar
+
+[Final project, results and lab evidence](student/PROJECT_README.md)
+
 ## Modern Data Engineering for AI Systems
 
 **SDA-DSC-214 · King Saud University students · Instructor: Meaad Al-Marri**
