@@ -1,0 +1,158 @@
+{
+  "approved_business_digest": "1321d375742d806a1f0fef82be9e2862af04f5d18f3a976792a6b1d9aa1b4383",
+  "approved_table": "mini_lakehouse/silver/validated_day04/583e93703ffa4a6591b71a0b668e3448",
+  "artifacts": {
+    "approved": {
+      "commits": [
+        {
+          "path": "mini_lakehouse/silver/validated_day04/583e93703ffa4a6591b71a0b668e3448/_delta_log/00000000000000000000.json",
+          "sha256": "e52a1d9a88ff14015f0612d19db62b80584b6203a115b65a74bc888b1982681b"
+        }
+      ],
+      "data_files": [
+        {
+          "path": "mini_lakehouse/silver/validated_day04/583e93703ffa4a6591b71a0b668e3448/part-00000-409d0e77-0b95-4011-9ffa-36926349e5c5-c000.snappy.parquet",
+          "sha256": "184d76444c55f0277fc5e18b75a03a67c6a8785d01543a3f38469543805960b9"
+        }
+      ]
+    },
+    "candidate": {
+      "commits": [
+        {
+          "path": "mini_lakehouse/staging/day04_quality/583e93703ffa4a6591b71a0b668e3448/_delta_log/00000000000000000000.json",
+          "sha256": "f09b2af1058c8bfd4d3300e6508bffa0922492906ed766513dff2d24351bc898"
+        }
+      ],
+      "data_files": [
+        {
+          "path": "mini_lakehouse/staging/day04_quality/583e93703ffa4a6591b71a0b668e3448/part-00000-755c9887-d983-4e61-9d83-67537ba54388-c000.snappy.parquet",
+          "sha256": "184d76444c55f0277fc5e18b75a03a67c6a8785d01543a3f38469543805960b9"
+        },
+        {
+          "path": "mini_lakehouse/staging/day04_quality/583e93703ffa4a6591b71a0b668e3448/part-00001-fc4d968b-3565-4c12-94c6-51bf64555310-c000.snappy.parquet",
+          "sha256": "b2d26b9e676550e644290f97a2f078367baea0611d2b12c34c553a0fd61ef8ac"
+        }
+      ]
+    },
+    "quarantine": {
+      "commits": [
+        {
+          "path": "mini_lakehouse/quarantine/day04/583e93703ffa4a6591b71a0b668e3448/_delta_log/00000000000000000000.json",
+          "sha256": "3ddd937a571e5fc54e78de83e9efaf9bf5786d355c6028a856611bcc9dc7bb7f"
+        }
+      ],
+      "data_files": [
+        {
+          "path": "mini_lakehouse/quarantine/day04/583e93703ffa4a6591b71a0b668e3448/part-00000-21b0f5cf-8300-48a9-8e96-ec09b7e0631e-c000.snappy.parquet",
+          "sha256": "5cce6ad9886e70bc6ab77d0b46ed5183384c5bbe4186428b459bd40bab55154e"
+        },
+        {
+          "path": "mini_lakehouse/quarantine/day04/583e93703ffa4a6591b71a0b668e3448/part-00001-6dfe3dba-d3cf-4777-a13e-0cb034b8ab4d-c000.snappy.parquet",
+          "sha256": "bdc272b3cac0af156b89c7da3a7fed0ddd00a48f38f2299cc0e51e4ecbb856cd"
+        }
+      ]
+    }
+  },
+  "candidate_table": "mini_lakehouse/staging/day04_quality/583e93703ffa4a6591b71a0b668e3448",
+  "checks": {
+    "approved_readback_same_business_contents": true,
+    "data_docs_exist_for_all_three_cases": true,
+    "failed_candidate_not_promoted": true,
+    "mixed_candidate_fails_gx": true,
+    "native_mixed_counts": true,
+    "native_reasons_match_reference": true,
+    "quarantine_delta_readback": true,
+    "source_silver_untouched": true,
+    "trusted_and_rechecked_pass_gx": true
+  },
+  "dataset_manifest_sha256": "20a7e45bed2980b9394c10e8532da3b9f40f614366bb2df26a88610253e768e3",
+  "distribution": {
+    "baseline_counts": {
+      "Dammam": 25,
+      "Jeddah": 25,
+      "Riyadh": 25
+    },
+    "current_counts": {
+      "Dammam": 25,
+      "Jeddah": 25,
+      "Riyadh": 25
+    },
+    "meaning": "Fixture-relative diagnostic; not statistical significance or real population drift.",
+    "metric": "categorical_total_variation_distance",
+    "status": "PASS",
+    "threshold": 0.1,
+    "value": 0.0
+  },
+  "engine_executed": true,
+  "gx_executed": true,
+  "gx_results": [
+    {
+      "checkpoint_result_file": "checkpoint_result.json",
+      "data_docs": [
+        "gx/uncommitted/data_docs/local_site/index.html"
+      ],
+      "data_docs_sha256": [
+        "2fc775f45abd7510f7b4559a8d2dedf70b970f593b22343b406d7fdd5fa6cbeb"
+      ],
+      "gx_executed": true,
+      "gx_version": "1.7.0",
+      "phase": "trusted",
+      "rows": 75,
+      "scope": "GX_NATIVE_CHECKPOINT",
+      "success": true
+    },
+    {
+      "checkpoint_result_file": "checkpoint_result.json",
+      "data_docs": [
+        "gx/uncommitted/data_docs/local_site/index.html"
+      ],
+      "data_docs_sha256": [
+        "ca6b325bcc3e03039a14ebee49b59bec22f841c9a73425dfe746164bc7f080dc"
+      ],
+      "gx_executed": true,
+      "gx_version": "1.7.0",
+      "phase": "mixed",
+      "rows": 82,
+      "scope": "GX_NATIVE_CHECKPOINT",
+      "success": false
+    },
+    {
+      "checkpoint_result_file": "checkpoint_result.json",
+      "data_docs": [
+        "gx/uncommitted/data_docs/local_site/index.html"
+      ],
+      "data_docs_sha256": [
+        "83a7b5181ae0b7a32f26ba04adf0ac15b3cf89385e5afe195b99886f573d38bc"
+      ],
+      "gx_executed": true,
+      "gx_version": "1.7.0",
+      "phase": "rechecked",
+      "rows": 75,
+      "scope": "GX_NATIVE_CHECKPOINT",
+      "success": true
+    }
+  ],
+  "not_proven": [
+    "production-scale quality performance",
+    "permissions enforcement",
+    "legal compliance certification"
+  ],
+  "quarantine_table": "mini_lakehouse/quarantine/day04/583e93703ffa4a6591b71a0b668e3448",
+  "reports": "reports/day04_quality/583e93703ffa4a6591b71a0b668e3448",
+  "run_id": "583e93703ffa4a6591b71a0b668e3448",
+  "scenario_freshness": {
+    "as_of": "2026-06-04T03:04:00Z",
+    "delivery": {
+      "age_seconds": 240,
+      "limit_seconds": 300,
+      "status": "PASS"
+    },
+    "source_event": {
+      "age_seconds": 33540,
+      "limit_seconds": 43200,
+      "status": "PASS"
+    }
+  },
+  "scope": "DAY04_NATIVE_QUALITY",
+  "spark_version": "3.5.8"
+}
